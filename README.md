@@ -69,12 +69,12 @@ The judge and zero-shot runs need [Ollama](https://ollama.com) with the models a
 
 ## T1OWA operator
 
-`code/type1owa_zhou.py` is a Python port of the Type1OWA R package (version 1.0, Francisco Mata), which follows the alpha-level algorithm of Zhou et al. (IEEE Trans. Knowl. Data Eng. 23(10), 1455-1468, 2011,  doi: 10.1109/TKDE.2010.191). The original package is GPL-licensed, and this file is distributed under the same terms (see its header). `experiments_1_3.py` and `revision_analyses.py` import `aggregate_triangular_t1owa` from it.
+`code/type1owa_zhou.py` is a Python port of the Type1OWA R package (version 1.0, Francisco Mata), which follows the alpha-level algorithm of Zhou et al. (IEEE Trans. Knowl. Data Eng. 23(10), 1455-1468, 2011, doi: 10.1109/TKDE.2010.191). The original package is GPL-licensed, and this file is distributed under the same terms (see its header). `experiments_1_3.py` and `revision_analyses.py` import `aggregate_triangular_t1owa` from it.
 
 
-**Scripts that need it:** `experiments_1_3.py`, and `revision_analyses.py`. Import `aggregate_triangular_t1owa` from a module named `type1owa_zhou.py`, which must be placed in `code/`. Without it these scripts stop at the import.
+**Scripts that use it:** `experiments_1_3.py` and `revision_analyses.py`, which import `aggregate_triangular_t1owa` from this module.
 
-**Interface expected by the scripts:**
+**Interface:**
 
     aggregate_triangular_t1owa(triangular_params, domain_x=..., alpha_levels=..., weights=...)
 
@@ -88,14 +88,13 @@ The judge and zero-shot runs need [Ollama](https://ollama.com) with the models a
 
 Run all commands from the repository root.
 
-**Experiments 1–3** (needs the score and label files and the T1OWA module, see above):
+**Experiments 1–3**
 ```
 python code/experiments_1_3.py
 ```
 
 It writes `results/experiments_1_3.xlsx`. Check: median fusion with crisp OWA (F2 + A2) gives Spearman 0.292 [0.210, 0.372].
 
-Without the T1OWA module, results/experiments_1_3.xlsx already contains the stored results.
 
 **Baselines:**
 
@@ -118,13 +117,13 @@ Set `MODEL_KEY` and `MODEL_NAME` at the top of the file and run once per judge. 
 
 All bootstrap intervals use 2,000 resamples and seed 42.
 
-**Additional analyses** (needs the T1OWA module and `annotation/`):
+**Additional analyses** (needs annotation/):
 
-    python code/revision_analyses.py
+python code/revision_analyses.py
 
 It writes `results/revision_analyses.xlsx`. The stored file contains all numbers of these analyses.
 
 ## Licence
 
-- Code: MIT (see LICENSE).
+- Code: MIT (see LICENSE), except `code/type1owa_zhou.py`, which is GPL (see its header).
 - Data and results: derived from the Synthetic Gambling Conversations Dataset (https://github.com/aabdulgafer/Synthetic-Gambling-Dataset), for which the authors recommend CC BY-NC 4.0. We apply the same non-commercial terms (https://creativecommons.org/licenses/by-nc/4.0/).

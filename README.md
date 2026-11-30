@@ -22,6 +22,7 @@ code/
   zero_shot_llm_aggregate.py         zero-shot baseline: evaluation and combinations
   revision_analyses.py               additional analyses (threshold, normalisation, fuzzy outputs, equivalence, supervised/learned weights)
   Select_annotation_sample.py        draws the 100 users for the human annotation (stratified by GT1)
+  judge_subsets.py                   robustness to ensemble composition: all subsets of two to four judges (F1, F2, F3 with A1)
 
 data/
   source/                            source monologues
@@ -36,6 +37,7 @@ results/
   baseline_roberta-base.csv, preds_roberta-base.csv
   baseline_llm_zeroshot_all.xlsx
   revision_analyses.xlsx             results of revision_analyses.py (one sheet per analysis)
+  judge_subsets.xlsx                 results of judge_subsets.py (all subsets and summary)
 annotation/
   annotator_1.xlsx, annotator_2.xlsx   criterion-level ratings of the 100 annotated users
 ```
@@ -69,9 +71,9 @@ The implementation of the type-1 OWA (T1OWA) operator is not included in this re
 
 S. -M. Zhou, F. Chiclana, R. I. John and J. M. Garibaldi, "Alpha-Level Aggregation: A Practical Approach to Type-1 OWA Operation for Aggregating Uncertain Information with Applications to Breast Cancer Treatments," in IEEE Transactions on Knowledge and Data Engineering, vol. 23, no. 10, pp. 1455-1468, Oct. 2011, doi: 10.1109/TKDE.2010.191. keywords: {Open wireless architecture;Fuzzy sets;Decision making;Aggregates;Pragmatics;Breast cancer;Complexity theory;OWA operators;aggregation;fuzzy sets;type-1 OWA operators;Alpha-cuts;Alpha level;uncertain information;soft decision making;breast cancer treatments.},
 
-The authors of that paper can be contacted for details on the implementation.
+The source code of the type-1 OWA operations is available upon request from the authors of that paper.
 
-**Scripts that need it:** `experiments_1_3.py`,and `revision_analyses.py`. Import `aggregate_triangular_t1owa` from a module named `type1owa_zhou.py`, which must be placed in `code/`. Without it these scripts stop at the import.
+**Scripts that need it:** `experiments_1_3.py`, and `revision_analyses.py`. Import `aggregate_triangular_t1owa` from a module named `type1owa_zhou.py`, which must be placed in `code/`. Without it these scripts stop at the import.
 
 **Interface expected by the scripts:**
 
@@ -94,7 +96,8 @@ python code/experiments_1_3.py
 
 It writes `results/experiments_1_3.xlsx`. Check: median fusion with crisp OWA (F2 + A2) gives Spearman 0.292 [0.210, 0.372].
 
-"Without the T1OWA module, results/experiments_1_3.xlsx already contains the stored results."
+Without the T1OWA module, results/experiments_1_3.xlsx already contains the stored results.
+
 **Baselines:**
 
 ```

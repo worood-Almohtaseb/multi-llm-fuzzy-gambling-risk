@@ -67,7 +67,8 @@ The judge and zero-shot runs need [Ollama](https://ollama.com) with the models a
 
 The implementation of the type-1 OWA (T1OWA) operator is not included in this repository. The operator follows the alpha-level approach of Zhou et al.:
 
-Zhou, S. M., Chiclana, F., John, R. I., & Garibaldi, J. M. (2010). Alpha-level aggregation: a practical approach to type-1 OWA operation for aggregating uncertain information with applications to breast cancer treatments. IEEE Transactions on Knowledge and Data Engineering, 23(10), 1455-1468.
+S. -M. Zhou, F. Chiclana, R. I. John and J. M. Garibaldi, "Alpha-Level Aggregation: A Practical Approach to Type-1 OWA Operation for Aggregating Uncertain Information with Applications to Breast Cancer Treatments," in IEEE Transactions on Knowledge and Data Engineering, vol. 23, no. 10, pp. 1455-1468, Oct. 2011, doi: 10.1109/TKDE.2010.191. keywords: {Open wireless architecture;Fuzzy sets;Decision making;Aggregates;Pragmatics;Breast cancer;Complexity theory;OWA operators;aggregation;fuzzy sets;type-1 OWA operators;Alpha-cuts;Alpha level;uncertain information;soft decision making;breast cancer treatments.},
+
 The authors of that paper can be contacted for details on the implementation.
 
 **Scripts that need it:** `experiments_1_3.py`,and `revision_analyses.py`. Import `aggregate_triangular_t1owa` from a module named `type1owa_zhou.py`, which must be placed in `code/`. Without it these scripts stop at the import.

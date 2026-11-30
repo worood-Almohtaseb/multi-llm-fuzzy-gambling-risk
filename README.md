@@ -20,9 +20,10 @@ code/
   bert_baseline.py                   supervised baseline: fine-tuned RoBERTa
   zero_shot_llm_run.py               zero-shot baseline: direct risk level from one LLM
   zero_shot_llm_aggregate.py         zero-shot baseline: evaluation and combinations
-  revision_analyses.py               additional analyses (threshold, normalisation, fuzzy outputs, equivalence, supervised/learned weights)
+  revision_analyses.py               additional analyses (threshold, normalization, fuzzy outputs, equivalence, supervised/learned weights)
   Select_annotation_sample.py        draws the 100 users for the human annotation (stratified by GT1)
   judge_subsets.py                   robustness to ensemble composition: all subsets of two to four judges (F1, F2, F3 with A1)
+  type1owa_zhou.py                   T1OWA operator (Python port of the Type1OWA R package; GPL, see the file header)
 
 data/
   source/                            source monologues
@@ -65,13 +66,11 @@ pip install -r requirements.txt
 
 The judge and zero-shot runs need [Ollama](https://ollama.com) with the models above. The RoBERTa baseline runs on a GPU.
 
+
 ## T1OWA operator
 
-The implementation of the type-1 OWA (T1OWA) operator is not included in this repository. The operator follows the alpha-level approach of Zhou et al.:
+`code/type1owa_zhou.py` is a Python port of the Type1OWA R package (version 1.0, Francisco Mata), which follows the alpha-level algorithm of Zhou et al. (IEEE Trans. Knowl. Data Eng. 23(10), 1455-1468, 2011,  doi: 10.1109/TKDE.2010.191). The original package is GPL-licensed, and this file is distributed under the same terms (see its header). `experiments_1_3.py` and `revision_analyses.py` import `aggregate_triangular_t1owa` from it.
 
-S. -M. Zhou, F. Chiclana, R. I. John and J. M. Garibaldi, "Alpha-Level Aggregation: A Practical Approach to Type-1 OWA Operation for Aggregating Uncertain Information with Applications to Breast Cancer Treatments," in IEEE Transactions on Knowledge and Data Engineering, vol. 23, no. 10, pp. 1455-1468, Oct. 2011, doi: 10.1109/TKDE.2010.191. keywords: {Open wireless architecture;Fuzzy sets;Decision making;Aggregates;Pragmatics;Breast cancer;Complexity theory;OWA operators;aggregation;fuzzy sets;type-1 OWA operators;Alpha-cuts;Alpha level;uncertain information;soft decision making;breast cancer treatments.},
-
-The source code of the type-1 OWA operations is available upon request from the authors of that paper.
 
 **Scripts that need it:** `experiments_1_3.py`, and `revision_analyses.py`. Import `aggregate_triangular_t1owa` from a module named `type1owa_zhou.py`, which must be placed in `code/`. Without it these scripts stop at the import.
 
